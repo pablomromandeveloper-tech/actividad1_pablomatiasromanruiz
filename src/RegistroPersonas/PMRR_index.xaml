@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:RegistroPersonas"
+             x:Class="RegistroPersonas.PMRR_index"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F4F7F7"
+             Title="Registro de personas">
+  <ContentPage.Resources>
+    <Color x:Key="Tinta">#182D35</Color>
+    <Color x:Key="Secundario">#465F66</Color>
+    <Color x:Key="Accion">#07564F</Color>
+    <Color x:Key="Linea">#D3E0DF</Color>
+    <Style TargetType="Label">
+      <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style x:Key="Campo" TargetType="Label">
+      <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Ayuda" TargetType="Label">
+      <Setter Property="TextColor" Value="{StaticResource Secundario}" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style TargetType="Entry">
+      <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+      <Setter Property="PlaceholderColor" Value="{StaticResource Secundario}" />
+      <Setter Property="BackgroundColor" Value="White" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="HeightRequest" Value="48" />
+    </Style>
+    <Style x:Key="Cabecera" TargetType="Label">
+      <Setter Property="TextColor" Value="White" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontAttributes" Value="Bold" />
+      <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="Celda" TargetType="Label">
+      <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="VerticalTextAlignment" Value="Center" />
+      <Setter Property="LineBreakMode" Value="CharacterWrap" />
+    </Style>
+  </ContentPage.Resources>
+
+  <ScrollView>
+    <StackLayout x:Name="Contenido" Spacing="0" Padding="30,25,30,24">
+      <BoxView Color="{StaticResource Accion}" WidthRequest="42" HeightRequest="4"
+               HorizontalOptions="Start" Margin="0,0,0,10" />
+      <Label Text="Registro de personas" FontSize="32" FontAttributes="Bold" />
+      <Label Text="Agrega un contacto y consulta su grupo de edad." Style="{StaticResource Ayuda}"
+             Margin="0,4,0,21" />
+      <Label Text="Nuevo registro" FontSize="21" FontAttributes="Bold" Margin="0,0,0,4" />
+      <Label Text="Todos los campos son obligatorios." Style="{StaticResource Ayuda}" Margin="0,0,0,10" />
+
+      <Grid x:Name="Formulario" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+            ColumnDefinitions="*,*" RowSpacing="9" ColumnSpacing="18">
+        <StackLayout x:Name="BloqueNombres" Spacing="3">
+          <Label Text="Nombre y apellido" Style="{StaticResource Campo}" />
+          <Entry x:Name="Nombres" AutomationProperties.Name="Nombre y apellido"
+                 Placeholder="Ej.: Ana Pérez" MaxLength="100" ReturnType="Next"
+                 ReturnCommand="{Binding PasarAEdad}" />
+        </StackLayout>
+        <StackLayout x:Name="BloqueEdad" Grid.Column="1" Spacing="3">
+          <Label Text="Edad" Style="{StaticResource Campo}" />
+          <Entry x:Name="Edad" AutomationProperties.Name="Edad en años" Placeholder="De 0 a 120 años"
+                 Keyboard="Numeric" MaxLength="4" ReturnType="Next" ReturnCommand="{Binding PasarACelular}" />
+        </StackLayout>
+        <StackLayout x:Name="BloqueCelular" Grid.Row="1" Spacing="3">
+          <Label Text="Celular" Style="{StaticResource Campo}" />
+          <Entry x:Name="Celular" AutomationProperties.Name="Celular" Placeholder="Ej.: 0990000001"
+                 Keyboard="Telephone" MaxLength="24" />
+        </StackLayout>
+        <StackLayout x:Name="BloqueEstado" Grid.Row="1" Grid.Column="1" Spacing="3">
+          <Label Text="Estado civil" Style="{StaticResource Campo}" />
+          <Picker x:Name="Estado" AutomationProperties.Name="Estado civil" Title="Selecciona una opción"
+                  HeightRequest="48" FontSize="15" TitleColor="{StaticResource Secundario}"
+                  TextColor="{StaticResource Tinta}" BackgroundColor="White" />
+        </StackLayout>
+        <StackLayout x:Name="BloqueEmail" Grid.Row="2" Grid.ColumnSpan="2" Spacing="3">
+          <Label Text="E-mail" Style="{StaticResource Campo}" />
+          <Entry x:Name="Email" AutomationProperties.Name="E-mail" Placeholder="Ej.: ana@ejemplo.com"
+                 Keyboard="Email" MaxLength="254" ReturnType="Done" />
+        </StackLayout>
+      </Grid>
+
+      <Button x:Name="Guardar" Text="Guardar registro" Clicked="Guardar_Clicked"
+              BackgroundColor="{StaticResource Accion}" TextColor="White" FontAttributes="Bold"
+              FontSize="15" CornerRadius="5" HeightRequest="48" Margin="0,12,0,0"
+              HorizontalOptions="Start" Padding="20,0" />
+      <Label x:Name="Mensaje" FontSize="14" Margin="0,7,0,0" IsVisible="False" />
+      <BoxView BackgroundColor="{StaticResource Linea}" HeightRequest="1" Margin="0,17,0,12" />
+
+      <Label Text="Personas registradas" FontSize="21" FontAttributes="Bold" />
+      <Label x:Name="Total" Text="Total: 0 registros" FontAttributes="Bold" TextColor="{StaticResource Accion}"
+             Margin="0,4,0,5" />
+      <Label x:Name="AyudaTabla" Text="Desliza la tabla para ver todas las columnas." IsVisible="False"
+             Style="{StaticResource Ayuda}" Margin="0,0,0,6" />
+
+      <ScrollView x:Name="DesplazamientoTabla" Orientation="Horizontal" VerticalScrollBarVisibility="Never">
+        <StackLayout x:Name="Tabla" WidthRequest="862" Spacing="0">
+          <Grid ColumnDefinitions="166,54,125,120,214,137" ColumnSpacing="4"
+                Padding="12,11" BackgroundColor="{StaticResource Accion}" MinimumHeightRequest="44">
+            <Label Text="Nombres" Style="{StaticResource Cabecera}" />
+            <Label Grid.Column="1" Text="Edad" Style="{StaticResource Cabecera}" />
+            <Label Grid.Column="2" Text="Celular" Style="{StaticResource Cabecera}" />
+            <Label Grid.Column="3" Text="Estado" Style="{StaticResource Cabecera}" />
+            <Label Grid.Column="4" Text="E-mail" Style="{StaticResource Cabecera}" />
+            <Label Grid.Column="5" Text="Grupos Edad" Style="{StaticResource Cabecera}" />
+          </Grid>
+          <StackLayout x:Name="Filas" Spacing="0">
+            <BindableLayout.ItemTemplate>
+              <DataTemplate x:DataType="local:Registro">
+                <StackLayout Spacing="0">
+                  <Grid ColumnDefinitions="166,54,125,120,214,137" ColumnSpacing="4"
+                        Padding="12,9" MinimumHeightRequest="43" BackgroundColor="White">
+                    <Label Text="{Binding Nombres}" Style="{StaticResource Celda}" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="{Binding Edad}" Style="{StaticResource Celda}" />
+                    <Label Grid.Column="2" Text="{Binding Celular}" Style="{StaticResource Celda}" />
+                    <Label Grid.Column="3" Text="{Binding Estado}" Style="{StaticResource Celda}" />
+                    <Label Grid.Column="4" Text="{Binding Email}" Style="{StaticResource Celda}" />
+                    <Label Grid.Column="5" Text="{Binding GrupoEdad}" Style="{StaticResource Celda}"
+                           FontAttributes="Bold" TextColor="{StaticResource Accion}" />
+                  </Grid>
+                  <BoxView Color="{StaticResource Linea}" HeightRequest="1" />
+                </StackLayout>
+              </DataTemplate>
+            </BindableLayout.ItemTemplate>
+          </StackLayout>
+        </StackLayout>
+      </ScrollView>
+      <Label x:Name="Vacio" Text="Aún no hay registros. Agrega un contacto para empezar."
+             Style="{StaticResource Ayuda}" Margin="0,8,0,0" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

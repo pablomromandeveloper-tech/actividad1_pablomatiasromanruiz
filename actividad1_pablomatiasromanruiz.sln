@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegistroPersonas", "src\RegistroPersonas\RegistroPersonas.csproj", "{894100C8-B2D6-4DF4-B66C-CC1AFBD4534C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RegistroPersonas.Windows", "src\RegistroPersonas.Windows\RegistroPersonas.Windows.csproj", "{8F4AC5D4-C956-440A-8E4A-02B9389D890B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{894100C8-B2D6-4DF4-B66C-CC1AFBD4534C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{894100C8-B2D6-4DF4-B66C-CC1AFBD4534C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{894100C8-B2D6-4DF4-B66C-CC1AFBD4534C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{894100C8-B2D6-4DF4-B66C-CC1AFBD4534C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F4AC5D4-C956-440A-8E4A-02B9389D890B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F4AC5D4-C956-440A-8E4A-02B9389D890B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F4AC5D4-C956-440A-8E4A-02B9389D890B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F4AC5D4-C956-440A-8E4A-02B9389D890B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
